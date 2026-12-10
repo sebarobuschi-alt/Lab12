@@ -1,4 +1,6 @@
 import flet as ft
+from flet.controls import alignment
+
 from UI.alert import AlertManager
 
 class View:
@@ -45,7 +47,13 @@ class View:
         self.lista_visualizzazione_2 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
 
         # Riga 3: Implementare la parte di ricerca del cammino minimo
-        # TODO
+        self.txt_cammino = ft.Text("Cammino minimo:", width = 200)
+        self._btn_cammino_minimo = ft.Button("Cammino minimo", width= 200, on_click = self.controller.handle_cammino_minimo)
+
+        self.lista_visualizzazione_3 = ft.ListView(expand=1, spacing=10, padding=20, auto_scroll=False)
+        row3 = ft.Row([self.txt_cammino],alignment=ft.MainAxisAlignment.START)
+
+
 
         # --- Toggle Tema ---
         self.toggle_cambia_tema = ft.Switch(label="Tema scuro", value=True, on_change=self.cambia_tema)
@@ -67,7 +75,9 @@ class View:
             ft.Divider(),
 
             # Implementare la parte di ricerca del cammino minimo
-            # TODO
+            self._btn_cammino_minimo,
+            row3,
+            self.lista_visualizzazione_3
         )
 
         self.page.scroll = "adaptive"

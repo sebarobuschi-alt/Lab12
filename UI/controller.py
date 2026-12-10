@@ -10,8 +10,8 @@ class Controller:
 
     def handle_grafo(self, e):
         """Callback per il pulsante 'Crea Grafo'."""
-        if getattr(self._model, "grafo", None) is None:
-            return
+        #if getattr(self._model, "grafo", None) is None:
+         #   return
 
         try:
             anno = int(self._view.txt_anno.value)
@@ -36,7 +36,7 @@ class Controller:
 
     def handle_conta_archi(self, e):
         """Callback per il pulsante 'Conta Archi'."""
-        if getattr(self._model, "G", None) is None:
+        if getattr(self._model, "grafo", None) is None:
             return
 
         try:
@@ -59,5 +59,16 @@ class Controller:
         self._view.page.update()
 
     """Implementare la parte di ricerca del cammino minimo"""
-    # TODO
+    def handle_cammino_minimo(self,e):
+
+        self._view.lista_visualizzazione_3.controls.clear()
+
+        soglia = self._view.txt_soglia.value
+        for i in range(len(self._model.ricerca_cammino(soglia))-1):
+            m1 = self._model.ricerca_cammino(soglia)[i-1]
+            m2 = self._model.ricerca_cammino(soglia)[i]
+            self._view.lista_visualizzazione_3.controls.append(ft.Text(f"{m1}-->{m2}"))
+
+        self._view.page.update()
+
 
