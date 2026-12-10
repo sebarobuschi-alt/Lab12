@@ -17,20 +17,29 @@ class Model:
         come argomento.
         Il peso del grafo è dato dal prodotto "distanza * fattore_strada"
         """
-        for m in DAO.read_all_magazzini():
-            self._lista_magazzini.append(m)
-            self._dizionario_magazzini[m.id] = m
+        if len(self._lista_magazzini) != 0:
+            pass
+        else:
+            for m in DAO.read_all_magazzini():
+                self._lista_magazzini.append(m)
+            for m in self._lista_magazzini:
+                self._dizionario_magazzini[m.id] = m
+
 
         for e in DAO.get_all_magazzini(year):
             u = self._dizionario_magazzini[e["id_magazzino1"]]
             v = self._dizionario_magazzini[e["id_magazzino2"]]
+
             if e['tipo_strada'] == "statale":
-                peso = float(e['distanza']) * 1.5
+                p = float(e['distanza']) * 1.5
+
             elif e['tipo_strada'] == "autostrada":
-                peso = float(e['distanza']) * 1
+                p = float(e['distanza']) * 1
+
             elif e['tipo_strada'] == "sterrata":
-                peso = float(e['distanza']) * 2
-            self.grafo.add_edge(u,v,peso = peso)
+                p = float(e['distanza']) * 2
+
+            self.grafo.add_edge(u,v,peso = p)
         return self.grafo
 
 
